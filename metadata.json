@@ -1,0 +1,9 @@
+{
+  "name": "Imaginix AI Platform",
+  "description": "Uma plataforma de IA avançada impulsionada pelo Gemini, oferecendo geração, edição e análise de imagens, além de uma experiência de chatbot em tempo real. Explore o futuro da IA criativa.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

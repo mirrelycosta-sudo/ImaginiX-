@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Imaginix AI Platform</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cyber-bg': '#000000',
+            'cyber-primary': '#00FF00',
+            'cyber-secondary': '#00E6E6',
+            'cyber-accent': '#00AA00',
+            'cyber-text': '#FFFFFF',
+            'cyber-text-secondary': '#00FF00',
+          },
+          boxShadow: {
+            'glow-sm': '0 0 5px rgba(0, 255, 0, 0.5), 0 0 10px rgba(0, 255, 0, 0.3)',
+            'glow-md': '0 0 10px rgba(0, 255, 0, 0.7), 0 0 20px rgba(0, 255, 0, 0.5)',
+            'glow-lg': '0 0 15px rgba(0, 255, 0, 0.9), 0 0 30px rgba(0, 255, 0, 0.7)',
+          },
+          textShadow: {
+            'default': '0 0 5px #00FF00, 0 0 10px #00FF00',
+            'md': '0 0 10px #00FF00, 0 0 20px #00FF00',
+            'lg': '0 0 15px #00FF00, 0 0 30px #00FF00',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom CSS Variables for Neon Theme */
+    :root {
+      --bg: #000000;
+      --primary: #00FF00;
+      --secondary: #00E6E6;
+      --accent: #00AA00;
+      --text: #FFFFFF;
+      --text-secondary: #00FF00;
+      --border-glow: 0 0 5px #00FF00, 0 0 10px #00FF00;
+      --glow: 0 0 10px #00FF00, 0 0 20px #00FF00;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Roboto', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Matrix Canvas Background */
+    #matrixCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.1; /* Adjust opacity for subtlety */
+    }
+
+    /* Base styles for elements that will be styled by Tailwind */
+    .btn-neon, .btn-outline {
+      transition: all 0.3s ease;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-neon {
+      background: var(--primary);
+      color: var(--bg);
+      border: none;
+      box-shadow: var(--border-glow);
+      text-shadow: 0 0 5px var(--bg); /* To make text pop against glow */
+    }
+    .btn-neon:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px #00FF00, 0 0 25px #00FF00;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      box-shadow: var(--border-glow); /* Apply to outline for consistency */
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--bg);
+      text-shadow: 0 0 5px var(--bg); /* To make text pop against glow */
+      box-shadow: 0 0 15px #00FF00, 0 0 25px #00FF00;
+    }
+
+    /* Estilo para o botão pulsante vermelho */
+    @keyframes pulse-red-glow {
+      0% {
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.6), 0 0 30px rgba(255, 0, 0, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(255, 0, 0, 0.7), 0 0 60px rgba(255, 0, 0, 0.5);
+      }
+      100% {
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.6), 0 0 30px rgba(255, 0, 0, 0.4);
+      }
+    }
+    .btn-red-pulse {
+      background-color: #EF4444; /* Tailwind red-500 */
+      color: white;
+      border: 1px solid #DC2626; /* Tailwind red-600 */
+      border-radius: 9999px; /* Fully rounded */
+      padding: 16px 32px; /* Adjusted padding */
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.7), 0 0 30px rgba(255, 0, 0, 0.5); /* Softer initial glow */
+      animation: pulse-red-glow 1.5s infinite ease-in-out;
+      font-size: 1.25rem; /* Equivalent to text-xl */
+      z-index: 20; /* Ensure it's on top */
+      position: relative; /* Needed for z-index to work */
+    }
+    .btn-red-pulse:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.8), 0 0 60px rgba(255, 0, 0, 0.6); /* Softer hover glow */
+    }
+
+    /* Estilo para o botão pulsante verde (similar ao vermelho) */
+    @keyframes pulse-green-glow {
+      0% {
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.8), 0 0 40px rgba(0, 255, 0, 0.6); /* Stronger initial glow */
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(0, 255, 0, 1), 0 0 80px rgba(0, 255, 0, 0.8); /* Even stronger pulse */
+      }
+      100% {
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.8), 0 0 40px rgba(0, 255, 0, 0.6); /* Stronger initial glow */
+      }
+    }
+    .btn-green-pulse {
+      background-color: var(--cyber-primary); /* Use cyber-primary for a more vibrant green background */
+      color: var(--bg); /* Dark text for contrast */
+      border: 1px solid var(--cyber-secondary); /* Outline with cyber-secondary for contrast */
+      border-radius: 9999px; /* Fully rounded */
+      padding: 16px 32px; /* Adjusted padding */
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.8), 0 0 40px rgba(0, 255, 0, 0.6); /* Initial glow matches animation start */
+      animation: pulse-green-glow 1.5s infinite ease-in-out;
+      font-size: 1.25rem; /* Equivalent to text-xl */
+      z-index: 20; /* Ensure it's on top */
+      position: relative; /* Needed for z-index to work */
+    }
+    .btn-green-pulse:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0, 255, 0, 1), 0 0 80px rgba(0, 255, 0, 0.8); /* Hover glow matches animation peak or slightly stronger */
+    }
+
+
+    .card {
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+    }
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary);
+      text-shadow: var(--glow);
+    }
+    .input-neon, .textarea-neon {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid #333;
+      border-radius: 6px;
+      color: var(--text);
+      font-family: inherit;
+      transition: all 0.3s ease;
+      outline: none;
+      box-shadow: var(--border-glow);
+    }
+    .input-neon:focus, .textarea-neon:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 10px #00FF00, 0 0 20px #00FF00;
+    }
+    .textarea-neon {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .input-error {
+      border-color: #ff0000 !important;
+    }
+    .text-glow {
+      text-shadow: var(--glow);
+    }
+
+    .animate-spin {
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "js-base64": "https://aistudiocdn.com/js-base64@^3.7.8"
+  }
+}
+</script>
+</head>
+<body class="bg-cyber-bg text-cyber-text font-sans">
+  <canvas id="matrixCanvas"></canvas>
+  <div id="root"></div>
+  <script type="module" src="/matrix-animation.js"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
